@@ -31,6 +31,7 @@ Cada ADR registra **uma** decisão: o contexto, as opções avaliadas, a escolha
 | [ADR-009](front/ADR-009.md) | Estilização com CSS Modules em vez de styled-components | aceito |
 | [ADR-010](front/ADR-010.md) | Contrato de comunicação com a API Java | proposto |
 | [ADR-011](front/ADR-011.md) | Avaliação do Tailwind CSS para estilização | rejeitado |
+| [ADR-012](front/ADR-012.md) | Recharts para os gráficos dos simulados | aceito |
 
 > **Mudança de número:** na pasta `sauf-web-front/docs/ADRs`, o arquivo `ADR-009` era o Tailwind e o `ADR-011` era o CSS Modules, ao contrário da planilha de ADRs. Aqui a numeração segue a planilha: **ADR-009 = CSS Modules** e **ADR-011 = Tailwind**.
 
