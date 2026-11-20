@@ -52,6 +52,7 @@ Cada ADR registra **uma** decisão: o contexto, as opções avaliadas, a escolha
 | [ADR-BE-011](backend/ADR-BE-011.md) | Nota MEC e notas de corte guardadas por ano e calculadas no backend | aceito |
 | [ADR-BE-012](backend/ADR-BE-012.md) | Pacotes por domínio, DTOs como records e sem Lombok | aceito |
 | [ADR-BE-013](backend/ADR-BE-013.md) | Planos de assinatura definidos no código e regras de vigência | aceito (pagamento simulado até existir gateway, P-14) |
+| [ADR-BE-017](backend/ADR-BE-017.md) | Dados manuais das universidades e imagens em arquivos TOML versionados, guardados no Postgres | aceito (crédito das imagens no front em aberto, P-11) |
 
 ## Scraper (`sauf-scraper`)
 
