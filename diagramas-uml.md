@@ -38,7 +38,6 @@ flowchart LR
             CancelarAssinatura(["Cancelar assinatura"])
             FormasPagamento(["Visualizar formas de pagamento"])
             RealizarPagamento(["Realizar pagamento"])
-            EmitirNota(["Emitir nota fiscal"])
         end
 
         subgraph Catalogo["Instituições e cursos"]
@@ -117,7 +116,6 @@ flowchart LR
 
     %% Assinatura e pagamento
     RealizarAssinatura -.->|«include»| EscolherPlano
-    RealizarPagamento -.->|«include»| EmitirNota
 
     %% Instituições e cursos
     DetalhesInstituicao -.->|«extend»| PesquisarInstituicoes
@@ -284,12 +282,6 @@ classDiagram
         +emitirNotaFiscal() NotaFiscal
     }
 
-    class NotaFiscal {
-        Long id
-        String numero
-        String urlArquivo
-        LocalDateTime emitidaEm
-    }
 
     class Instituicao {
         Long id
@@ -382,7 +374,6 @@ classDiagram
     Estudante -- Assinatura : 0..*
     Plano -- Assinatura : 0..*
     Assinatura -- Pagamento : 1
-    Pagamento -- NotaFiscal : 1
 
     Instituicao --> Curso : 0..*
     Curso --> GradeCurricular : 1
@@ -430,7 +421,6 @@ erDiagram
 
     Plano ||--o{ Assinatura : possui
     Assinatura ||--o{ Pagamento : possui
-    Pagamento ||--o| NotaFiscal : possui
     Notificacao }o--|| Assinatura : "Notícia sobre"
     Notificacao }o--|| FormaIngresso : "Notícia sobre"
 
@@ -591,14 +581,6 @@ erDiagram
         datetime pago_em
     }
 
-    NotaFiscal {
-        long id_nota_fiscal PK
-        long id_pagamento FK
-        string numero
-        string url_arquivo
-        datetime emitida_em
-    }
-
     Instituicao {
         int id_instituicao PK
         string nome
@@ -648,10 +630,4 @@ erDiagram
 
 ---
 
-## Observações sobre o board
 
-- **Casos de uso soltos:** vários casos de uso (logout, perfil, editar perfil, filtrar instituições, favoritar/listar favoritos, redirecionar para a página do curso na IES) não têm nenhuma ligação no board, e "visualizar meu acompanhamento" só tem o `«extend»` do filtro, sem ator. Mantive como estão.
-- **Excluídos:** as classes `SequenciaEstudante` e `CalendarioAcademico`, e a entidade `CalendarioAcademico`, estão numa caixa tracejada "Escluidos" no board e ficaram de fora.
-- **ER, ligação sem FK:** o board liga `Estudante` a `PerguntaVocacional` (rótulo `1`), mas não existe chave estrangeira correspondente, então não incluí essa linha. `Notificacao` → `Assinatura` e `Notificacao` → `FormaIngresso` ("Notícia sobre") também não têm FK; mantive as linhas, com cardinalidade deduzida.
-- **ER, `id_cupom`:** `Pagamento` tem FK `id_cupom`, mas não há entidade `Cupom` no board.
-- **Typos corrigidos no ER:** `id_questa` → `id_questao`, `id_forma_ingersso` → `id_forma_ingresso`, `datatime` → `datetime`.
