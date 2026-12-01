@@ -294,7 +294,6 @@ flowchart LR
     subgraph Sistema["Sistema"]
         S1["Ativar assinatura"]
         S2["Exibir confirmação do pagamento"]
-        S3["Emitir nota fiscal"]
         F1(((Fim)))
         S4["Exibir erro: pagamento recusado"]
         F2(((Fim)))
@@ -306,29 +305,6 @@ flowchart LR
 ```
 
 ---
-
-## 10. Emitir Nota Fiscal
-
-```mermaid
-flowchart LR
-    subgraph Sistema["Sistema"]
-        I((Início))
-        S1["Pagamento aprovado"]
-        S2["Disponibilizar Nota para Download"]
-        F1(((Fim)))
-        S3["Exibir #quot;não foi possível emitir agora#quot;"]
-        F2(((Fim)))
-    end
-
-    subgraph Gateway["Gateway Pagamento"]
-        G1["Gerar nota no serviço fiscal"]
-        D1{"Emissão: sucesso?"}
-    end
-
-    I --> S1 --> G1 --> D1
-    D1 -->|SIM| S2 --> F1
-    D1 -->|NÃO| S3 --> F2
-```
 
 ---
 
